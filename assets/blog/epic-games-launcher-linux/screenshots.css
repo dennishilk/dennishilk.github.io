@@ -18,3 +18,25 @@
 .epic-games-article .news-hero img {
   aspect-ratio: 2048 / 857;
 }
+
+.epic-games-article .epic-beta-update {
+  max-width: 1048px;
+  line-height: 1.7;
+}
+
+.epic-beta-update h2 {
+  margin: 0 0 14px;
+  line-height: 1.3;
+}
+
+.epic-beta-update p {
+  margin: 12px 0 0;
+}
+
+@media (max-width: 1000px) {
+  .epic-games-article .epic-beta-update {
+    max-width: 730px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

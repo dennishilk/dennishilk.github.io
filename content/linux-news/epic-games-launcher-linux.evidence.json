@@ -1,0 +1,93 @@
+{
+  "checked": "2026-12-02",
+  "topic": "epic-games-launcher-linux",
+  "release_date": "2026-12-02",
+  "primary_sources": [
+    {
+      "url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
+      "facts": [
+        "Windows version of Fortnite available through Proton in Linux beta",
+        "Epic successfully tested Bazzite, CachyOS, Fedora, Omarchy and Ubuntu",
+        "Nobara thanked, not in the explicit five successful tests",
+        "Steam Deck and Steam Machine unsupported at beta launch",
+        "Tournaments unsupported",
+        "No anti-cheat kernel module; eBPF and game-scoped system service"
+      ]
+    },
+    {
+      "url": "https://www.epicgames.com/help/c-34254770/c-33726977/can-i-play-fortnite-on-linux-a22610900",
+      "facts": [
+        "Beta starts 2 December 2026",
+        "New Epic Games Launcher installation path",
+        "Links setup information for Bazzite, CachyOS, Debian, Fedora and Ubuntu"
+      ]
+    },
+    {
+      "url": "https://launcher.epicgames.com/release-notes",
+      "facts": [
+        "Latest listed release 0.126.0 dated 2 December 2026",
+        "0.125.0 dated 1 December 2026",
+        "0.124.0 fixes Wayland Error 71 on affected systems"
+      ]
+    },
+    {
+      "url": "https://launcher.epicgames.com/",
+      "facts": [
+        "AppImage and .deb offered",
+        "Ubuntu >=22.04 LTS, Debian >=12, Fedora >=43 listed for launcher"
+      ]
+    },
+    {
+      "url": "https://onlineservices.epicgames.com/news/introducing-easy-anti-cheat-linux-v2",
+      "facts": [
+        "TPM 2.0, signed kernel/modules, Secure Boot, measured boot, IOMMU, lockdown integrity, disabled kexec and BPF LSM requirements",
+        "October key list is not used to deny newer explicitly confirmed CachyOS test results"
+      ]
+    },
+    {
+      "url": "https://wiki.cachyos.org/configuration/easy_anti_cheat/",
+      "facts": [
+        "Dedicated signed kernel and systemd-boot route",
+        "eac-setup, eac-setup boot and eac-status",
+        "Secure Boot key changes can affect BitLocker and TPM-bound LUKS"
+      ]
+    },
+    {
+      "url": "https://www.easy.ac/support/articles",
+      "facts": [
+        "Official support index contains EAC Linux v2 Setup Steps"
+      ],
+      "limitations": [
+        "Dynamic setup article content did not resolve through text retrieval. No unverified distribution-specific repair commands reproduced."
+      ]
+    }
+  ],
+  "user_evidence": {
+    "system": "Cthulhu, Arch Linux, dwm/X11",
+    "download": {
+      "screenshot": "/assets/blog/epic-games-launcher-linux/fortnite-download-20261202.webp",
+      "status": "in progress",
+      "download_gb": 34.4,
+      "write_gb": 37.1
+    },
+    "versions": [
+      {
+        "launcher": "0.123.0",
+        "screenshot": "/assets/blog/epic-games-launcher-linux/launcher-version-01230-20261202.webp"
+      },
+      {
+        "launcher": "0.125.0",
+        "screenshot": "/assets/blog/epic-games-launcher-linux/launcher-version-01250-20261202.webp"
+      }
+    ],
+    "aur_update_reported": "epic-games-launcher-bin 0.123.0-1 -> 0.125.0-1",
+    "not_yet_documented": [
+      "completed download",
+      "Fortnite game launch",
+      "passed EAC checks",
+      "played match",
+      "separate distro test installations"
+    ]
+  },
+  "verification_boundary": "Official source review and user supplied local evidence. No independent Fortnite execution by the editor."
+}

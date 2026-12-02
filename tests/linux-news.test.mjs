@@ -82,7 +82,7 @@ for(const a of specs){
         String.raw`find "$HOME/.local/share/com.epicgames.eglv2/compat/runtime" -maxdepth 4 -type f -name version -print -exec head -n 2 {} \;`,
         '/home/nebu/.local/share/com.epicgames.eglv2/compat/runtime/GE-Proton10-34/version\n1774238111 GE-Proton10-34'
       ]);
-      assert.equal((body.match(/<figure class="article-figure">/g)||[]).length,7);
+      assert.equal((body.match(/<figure class="article-figure">/g)||[]).length,9);
       for(const source of a.sourceUrls)assert.ok(body.includes('href="'+source+'"'),source);
       return;
     }
