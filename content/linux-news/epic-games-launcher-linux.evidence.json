@@ -58,7 +58,7 @@
         "Official support index contains EAC Linux v2 Setup Steps"
       ],
       "limitations": [
-        "Dynamic setup article content did not resolve through text retrieval. No unverified distribution-specific repair commands reproduced."
+        "Dynamic setup article content did not resolve through text retrieval. User screenshot now documents All Distros section: Secure Boot, TPM 2.0 and IOMMU enabled, with distribution-managed signing keys. No distribution-specific repair commands reproduced."
       ]
     }
   ],
@@ -82,12 +82,22 @@
     ],
     "aur_update_reported": "epic-games-launcher-bin 0.123.0-1 -> 0.125.0-1",
     "not_yet_documented": [
-      "completed download",
-      "Fortnite game launch",
-      "passed EAC checks",
+      "successful EAC checks",
+      "Fortnite lobby or gameplay",
       "played match",
-      "separate distro test installations"
-    ]
+      "second-system test",
+      "successful service installation or a service-state audit",
+      "full independent audit of Secure Boot, TPM or IOMMU state"
+    ],
+    "launch_attempt": {
+      "date": "2026-12-02",
+      "launcher": "0.125.0",
+      "service_prompt_screenshot": "/assets/blog/epic-games-launcher-linux/fortnite-eac-service-prompt-20261202.webp",
+      "error_screenshot": "/assets/blog/epic-games-launcher-linux/fortnite-eac-kexec-error-20261202.webp",
+      "observed_error": "EAC launch error requires kernel.kexec_load_disabled set to 1 at boot and refers to the kernel command line.",
+      "outcome": "User stops this test on the main system and declines Secure Boot / further EAC configuration there.",
+      "future_plan": "Test on a second system when convenient; no date or result."
+    }
   },
   "verification_boundary": "Official source review and user supplied local evidence. No independent Fortnite execution by the editor."
 }
