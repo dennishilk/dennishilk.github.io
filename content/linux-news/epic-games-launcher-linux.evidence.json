@@ -99,5 +99,19 @@
       "future_plan": "Test on a second system when convenient; no date or result."
     }
   },
-  "verification_boundary": "Official source review and user supplied local evidence. No independent Fortnite execution by the editor."
+  "verification_boundary": "Official source review and user supplied local evidence. No independent Fortnite execution by the editor.",
+  "updates": [
+    {
+      "date": "2026-12-04",
+      "source_date": "2026-12-03",
+      "url": "https://universal-blue.discourse.group/t/the-fortnite-update-bazzite-december-3rd-update/12831",
+      "facts": [
+        "Bazzite updates ujust check-anticheat for the EAC Linux v2 beta",
+        "--set-kargs and --unset-kargs add or remove required kernel arguments",
+        "Check added to Bazzite Portal",
+        "Team currently recommends the Epic Games Launcher AppImage"
+      ],
+      "verification_boundary": "Official Bazzite announcement reviewed; no new local gameplay or second-system test. Existing Epic Secure Boot, TPM 2.0 and kexec requirements still apply."
+    }
+  ]
 }
