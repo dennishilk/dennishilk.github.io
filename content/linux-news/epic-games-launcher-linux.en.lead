@@ -1,3 +1,9 @@
+<section class="news-status" aria-labelledby="fortnite-performance-update">
+<h2 id="fortnite-performance-update">Update, 14 December 2026: workaround for “Application Hang Detected”</h2>
+<p>Epic is investigating Fortnite crashes in <strong>Performance Mode on Linux</strong> with “Application Hang Detected”. As a temporary workaround, fully close the Epic Games Launcher, then start its AppImage with:</p>
+<pre><code>env VKD3D_DISABLE_EXTENSIONS=VK_NV_raw_access_chains ~/local/bin/EpicGamesLauncher*.AppImage</code></pre>
+<p>Adjust the path if stored elsewhere, then start Fortnite from this launcher. A permanent fix is not confirmed. My EAC/kexec launch error documented below is a separate issue; I have no new hands-on test result.</p>
+</section>
 <section class="news-status" aria-labelledby="bazzite-eac-update">
 <h2 id="bazzite-eac-update">Update, 4 December 2026: Bazzite simplifies EAC setup</h2>
 <p>The <strong>3 December Bazzite update</strong> adapts <code>ujust check-anticheat</code> to the Fortnite beta. The <code>--set-kargs</code> and <code>--unset-kargs</code> options automatically add or remove the required kernel arguments. The check is now also available in <strong>Bazzite Portal</strong>; the team currently recommends the <strong>Epic Games Launcher AppImage</strong>.</p>

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-02",
+  "checked": "2026-12-14",
   "topic": "epic-games-launcher-linux",
   "release_date": "2026-12-02",
   "primary_sources": [
@@ -112,6 +112,16 @@
         "Team currently recommends the Epic Games Launcher AppImage"
       ],
       "verification_boundary": "Official Bazzite announcement reviewed; no new local gameplay or second-system test. Existing Epic Secure Boot, TPM 2.0 and kexec requirements still apply."
+    },
+    {
+      "date": "2026-12-14",
+      "url": "https://www.epicgames.com/help/c-34254770/c-38015632/why-does-fortnite-crash-in-performance-mode-on-linux-a17080181",
+      "facts": [
+        "Epic is investigating Linux Performance Mode crashes followed by Application Hang Detected",
+        "Temporary workaround: fully close the launcher, start its AppImage with env VKD3D_DISABLE_EXTENSIONS=VK_NV_raw_access_chains ~/local/bin/EpicGamesLauncher*.AppImage, then retry Fortnite",
+        "AppImage path must match the actual installation"
+      ],
+      "verification_boundary": "Official Epic support article reviewed on 14 December 2026. No permanent fix confirmed by that article; no new local Fortnite test or change to the documented EAC/kexec outcome."
     }
   ]
 }

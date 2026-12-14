@@ -706,12 +706,12 @@
     "alternate": "epic-games-launcher-linux-fortnite",
     "title": "Fortnite unter Linux: Beta, EAC-Hürden und mein Arch-Startversuch",
     "seoTitle": "Fortnite Linux-Beta: EAC-Startfehler auf Arch Linux",
-    "description": "Fortnite-Linux-Beta mit Epic Launcher 0.125.0: Mein Arch-Startversuch endet bei EAC und kexec. Kein Secure-Boot-Umbau am Hauptsystem; zweiter Test geplant.",
-    "summary": "Update vom 2. Dezember: Fortnite ist als Linux-Beta da. Mein Arch-Startversuch mit Launcher 0.125.0 endet bei EAC. Dafür baue ich mein Hauptsystem nicht um; weitere Tests folgen bei Gelegenheit auf einem zweiten System.",
+    "description": "Fortnite unter Linux: Epics Workaround für Application Hang Detected im Performance-Modus. Dazu mein Arch-Startversuch mit EAC-/kexec-Fehler.",
+    "summary": "Update vom 14. Dezember: Epics Workaround für Abstürze im Performance-Modus ergänzt. Mein Arch-Startversuch endet weiterhin bei EAC; weitere Tests folgen bei Gelegenheit auf einem zweiten System.",
     "category": "Linux-News & Sicherheit",
     "published": "2026-11-10",
-    "modified": "2026-12-04",
-    "checked": "2026-12-02",
+    "modified": "2026-12-14",
+    "checked": "2026-12-14",
     "keywords": [
       "Epic Games Launcher Linux",
       "Arch Linux",
@@ -729,7 +729,10 @@
       "Universal Blue Bazzite Fortnite",
       "Fortnite Linux Beta",
       "Fortnite Linux 2 December 2026",
-      "Epic Games Launcher 0.125.0"
+      "Epic Games Launcher 0.125.0",
+      "Fortnite Linux Application Hang Detected",
+      "Fortnite Linux Performance Mode",
+      "VKD3D_DISABLE_EXTENSIONS"
     ],
     "topicLabel": "Epic Games · Arch Linux",
     "heroImage": "/assets/blog/epic-games-launcher-linux/launcher-welcome.webp",
@@ -755,7 +758,8 @@
       "https://wiki.cachyos.org/de/configuration/easy_anti_cheat/",
       "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
       "https://www.easy.ac/support/articles",
-      "https://universal-blue.discourse.group/t/the-fortnite-update-bazzite-december-3rd-update/12831"
+      "https://universal-blue.discourse.group/t/the-fortnite-update-bazzite-december-3rd-update/12831",
+      "https://www.epicgames.com/help/c-34254770/c-38015632/why-does-fortnite-crash-in-performance-mode-on-linux-a17080181"
     ],
     "primarySourceUrl": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
     "primarySourceLabel": "Epic: Fortnite-Linux-Beta vom 2. Dezember",
@@ -782,12 +786,12 @@
     "alternate": "epic-games-launcher-linux-fortnite",
     "title": "Fortnite on Linux: Beta, EAC Requirements and My Arch Launch Attempt",
     "seoTitle": "Fortnite Linux Beta: EAC Launch Error on Arch Linux",
-    "description": "Fortnite Linux beta with Epic Launcher 0.125.0: my Arch launch attempt stops at an EAC kexec error. No Secure Boot changes on my main system; second test planned.",
-    "summary": "2 December update: Fortnite is in Linux beta. My Arch launch attempt with launcher 0.125.0 stops at EAC. I will not reconfigure my main system; further testing is planned on a second system.",
+    "description": "Fortnite on Linux: Epic’s workaround for Application Hang Detected in Performance Mode, plus my Arch launch attempt with an EAC/kexec error.",
+    "summary": "14 December update: Epic’s Performance Mode crash workaround added. My Arch launch attempt still stops at EAC; further testing is planned on a second system.",
     "category": "Linux News & Security",
     "published": "2026-11-10",
-    "modified": "2026-12-04",
-    "checked": "2026-12-02",
+    "modified": "2026-12-14",
+    "checked": "2026-12-14",
     "keywords": [
       "Epic Games Launcher Linux",
       "Arch Linux",
@@ -805,7 +809,10 @@
       "Universal Blue Bazzite Fortnite",
       "Fortnite Linux Beta",
       "Fortnite Linux 2 December 2026",
-      "Epic Games Launcher 0.125.0"
+      "Epic Games Launcher 0.125.0",
+      "Fortnite Linux Application Hang Detected",
+      "Fortnite Linux Performance Mode",
+      "VKD3D_DISABLE_EXTENSIONS"
     ],
     "topicLabel": "Epic Games · Arch Linux",
     "heroImage": "/assets/blog/epic-games-launcher-linux/launcher-welcome.webp",
@@ -831,7 +838,8 @@
       "https://wiki.cachyos.org/configuration/easy_anti_cheat/",
       "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
       "https://www.easy.ac/support/articles",
-      "https://universal-blue.discourse.group/t/the-fortnite-update-bazzite-december-3rd-update/12831"
+      "https://universal-blue.discourse.group/t/the-fortnite-update-bazzite-december-3rd-update/12831",
+      "https://www.epicgames.com/help/c-34254770/c-38015632/why-does-fortnite-crash-in-performance-mode-on-linux-a17080181"
     ],
     "primarySourceUrl": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta",
     "primarySourceLabel": "Epic: Fortnite Linux beta, 2 December",
