@@ -59,6 +59,29 @@ for(const a of specs){
     // and interactive checks in the shared browser suite.
     // Their copyable commands carry data-copy and keyboard-focus attributes.
     if(['apt-cve-2026-109518','ai-linux-kernel-948','plasma-68-wayland'].includes(a.topic))return;
+    if(['mint-27','virtualbox-future','radeon-legacy-vulkan'].includes(a.topic)){
+      const html=read(path);
+      assert.ok(html.includes('datetime="'+a.checked+'"'));
+      assert.ok(html.indexOf('class="news-status"')<html.indexOf('class="news-hero"'));
+      assert.ok(body.includes('class="dec-lab"'));
+      for(const source of a.sourceUrls)assert.ok(html.includes('href="'+source+'"'),source);
+      if(a.topic==='mint-27'){
+        assert.match(body,/2026\.12\.17\.1/);assert.match(body,/22\.3/);
+        assert.ok(body.indexOf('cat /etc/os-release')<body.indexOf('sudo mintupgrade'));
+        assert.ok(body.includes('data-checklist'));
+      }else if(a.topic==='virtualbox-future'){
+        assert.ok(body.includes('data-vm-choice'));
+        assert.match(body,/qemu-img convert -p -f vdi -O qcow2/);
+        assert.ok(body.includes('qemu-img check'));
+        assert.ok(body.includes('id="migration"'));
+      }else{
+        assert.ok(body.includes('data-sparse'));
+        assert.match(body,/Vulkan 1\.3/);assert.match(body,/Vulkan 1\.4/);
+        assert.match(body,/GFX6/);assert.match(body,/vulkaninfo --summary/);
+      }
+      return;
+    }
+
     if(a.topic==='windows-10-esu-2027'){
       assert.equal(commands.length,0);
       assert.match(body,/<code>winver<\/code>/);

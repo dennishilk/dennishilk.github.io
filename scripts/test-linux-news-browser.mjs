@@ -51,7 +51,7 @@ try{
       await page.setViewportSize({width,height});await page.goto(origin+route);await page.locator('.news-hero img').evaluate(img=>img.decode());
       await page.screenshot({path:output+'/'+a.lang+'-'+a.topic+'-'+name+'.jpg',type:'jpeg',quality:80,fullPage:true});
     }
-    const target=a.topic==='gog-galaxy-linux'?'steam-deck':a.topic==='epic-games-launcher-linux'?'wine-proton':a.topic==='linux-audio-rescue'?'services':a.topic==='worldnode-nginx'?'worldnode':a.topic==='ai-linux-kernel-948'?'numbers':a.topic==='plasma-68-wayland'?'readiness':a.topic==='windows-10-esu-2027'?(a.lang==='de'?'entscheidung':'decision'):'fix-status';
+    const target=a.topic==='mint-27'?'check':a.topic==='virtualbox-future'?(a.lang==='de'?'entscheidung':'decision'):a.topic==='radeon-legacy-vulkan'?'sparse':a.topic==='gog-galaxy-linux'?'steam-deck':a.topic==='epic-games-launcher-linux'?'wine-proton':a.topic==='linux-audio-rescue'?'services':a.topic==='worldnode-nginx'?'worldnode':a.topic==='ai-linux-kernel-948'?'numbers':a.topic==='plasma-68-wayland'?'readiness':a.topic==='windows-10-esu-2027'?(a.lang==='de'?'entscheidung':'decision'):'fix-status';
     await page.locator('.mobile-toc summary').click();
     await page.locator('.mobile-toc a[href="#'+target+'"]').click();
     assert.ok(page.url().endsWith('#'+target));
@@ -105,6 +105,34 @@ try{
         assert.ok(await fallback.locator('#linux-live').isVisible());
       }finally{await noJS.close();}
       report.interactions.push(a.lang+': Decision Lab required fields, five routes, keyboard focus, reset, offline operation and no-JavaScript fallback');
+    }
+    if(a.topic==='mint-27'){
+      const lab=page.locator('[data-checklist]'),checks=lab.locator('input');
+      assert.equal(await checks.count(),6);
+      for(const check of await checks.all())await check.check();
+      assert.equal(await lab.locator('progress').getAttribute('value'),'6');
+      assert.match(await lab.locator('.dec-result').innerText(),/Alle Prüfpunkte|All checks/);
+      await checks.first().uncheck();
+      assert.equal(await lab.locator('progress').getAttribute('value'),'5');
+      report.interactions.push(a.lang+': Mint migration checklist');
+    }
+    if(a.topic==='virtualbox-future'){
+      const lab=page.locator('[data-vm-choice]');
+      await lab.locator('#vm-host').selectOption('windows');
+      assert.match(await lab.locator('.dec-result').innerText(),/Hyper-V/);
+      await lab.locator('#vm-purpose').selectOption('retro');
+      assert.match(await lab.locator('.dec-result').innerText(),/QEMU/);
+      await lab.locator('#vm-purpose').selectOption('existing');
+      assert.match(await lab.locator('.dec-result').innerText(),/Original|original/);
+      report.interactions.push(a.lang+': VM alternative selector');
+    }
+    if(a.topic==='radeon-legacy-vulkan'){
+      const lab=page.locator('[data-sparse]');
+      assert.equal(await lab.locator('[data-bound]').getAttribute('value'),'3');
+      await lab.locator('input').nth(2).check();
+      assert.equal(await lab.locator('[data-bound]').getAttribute('value'),'4');
+      assert.match(await lab.locator('.dec-result').innerText(),/4 (von|of) 8/);
+      report.interactions.push(a.lang+': sparse allocation teaching model');
     }
     if(a.topic==='worldnode-nginx'){
       assert.equal(await page.locator('.wn-shot img').count(),4);
