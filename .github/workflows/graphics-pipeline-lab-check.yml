@@ -1,0 +1,33 @@
+name: Graphics Pipeline Museum Lab
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/graphics-pipeline-lab/**'
+      - 'content/graphics-pipeline-lab/**'
+      - 'museum/graphics-pipeline-lab/**'
+      - 'de/museum/graphics-pipeline-lab/**'
+      - 'museum/index.html'
+      - 'scripts/*graphics-pipeline*'
+      - 'tests/*graphics-pipeline*'
+      - '.github/workflows/graphics-pipeline-lab-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rendering mathematics, catalog and sitemap
+        run: node --test tests/graphics-pipeline-lab.test.mjs tests/museum-catalog.test.mjs tests/museum-seo.test.mjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56.0
+          npx playwright install --with-deps chromium
+      - name: Browser rendering, WebGL fallback and bilingual responsive layout
+        run: node scripts/test-graphics-pipeline-browser.mjs
