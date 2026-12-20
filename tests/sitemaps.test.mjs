@@ -28,6 +28,7 @@ const excludedHtml = new Set([
   "404.html",
   "blog/post.html",
   "googlebe6f4cac81733577.html",
+  "openai-business-profile-3bc9c889f7b0a46c7aad51bb115cb6999c4f573dfb7dce461cc54fddf2ef09a7.html",
   "world-observer/index.html",
   "world-observer/east-frisia-water-observer.html",
 ]);
@@ -334,4 +335,21 @@ test("Hardware Explorer dedicated sitemap activates only with the approved publi
   const manifest = JSON.parse(readFileSync(new URL("content/linux-hardware-explorer/generated-manifest.json", root), "utf8"));
   assert.deepEqual(pages.sort(), Object.keys(manifest.pages).map(path => base + path).sort());
   for (const url of pages) assert.match(url, /^https:\/\/www\.dennishilk\.com\/(?:de\/)?linux-hardware-explorer\//);
+});
+
+test("WoW gallery manifest images remain discoverable in the bilingual blog sitemap", () => {
+  for (const prefix of ["", "de/"]) {
+    const route = prefix + "blog/wow-forever-nebukatneza-dennis-hilk/";
+    const source = readFileSync(new URL(route + "index.html", root), "utf8");
+    const entry = sitemapBlog.match(new RegExp("<url>\\s*<loc>https://www\\.dennishilk\\.com/" + route + "</loc>[\\s\\S]*?</url>"))?.[0] || "";
+    const manifests = [...source.matchAll(/<script\b[^>]*\bdata-wow-gallery-manifest\b[^>]*>([\s\S]*?)<\/script>/gi)];
+    assert.ok(manifests.length > 0);
+    for (const [, json] of manifests) {
+      for (const image of JSON.parse(json)) {
+        if (image.alt && image.src?.startsWith("/assets/blog/wow-forever/") && existsSync(new URL(image.src.slice(1), root))) {
+          assert.ok(entry.includes("<image:loc>https://www.dennishilk.com" + image.src + "</image:loc>"), image.src);
+        }
+      }
+    }
+  }
 });

@@ -80,6 +80,7 @@ const technicalPages = new Set([
   "404.html",
   "blog/post.html",
   "googlebe6f4cac81733577.html",
+  "openai-business-profile-3bc9c889f7b0a46c7aad51bb115cb6999c4f573dfb7dce461cc54fddf2ef09a7.html",
 ]);
 
 const legacyAliases = new Set([
@@ -375,6 +376,18 @@ function localImageUrls(file) {
     const path = decodeURIComponent(url.pathname);
     if (!existsSync(htmlFileForPublicPath(path))) continue;
     urls.push(`${origin}${url.pathname}`);
+  }
+  // The WoW journey progressively renders accessible galleries from local JSON manifests.
+  // Include their actual image sources in search discovery rather than only the initial thumbnail.
+  for (const [, json] of source.matchAll(/<script\b[^>]*\bdata-wow-gallery-manifest\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    const gallery = JSON.parse(json);
+    if (!Array.isArray(gallery)) continue;
+    for (const image of gallery) {
+      if (!image.alt || typeof image.src !== "string" || !image.src.startsWith("/assets/blog/wow-forever/")) continue;
+      const url = new URL(image.src, pageUrl);
+      if (url.origin !== origin || !existsSync(htmlFileForPublicPath(decodeURIComponent(url.pathname)))) continue;
+      urls.push(`${origin}${url.pathname}`);
+    }
   }
   return [...new Set(urls)];
 }
