@@ -208,6 +208,23 @@
 <figure class="hero-proof-current"><a href="/boringos/boringos-boringfetch-preview.webp" target="_blank" rel="noopener"><img src="/boringos/boringos-boringfetch-preview.webp" width="812" height="638" alt="BoringOS native desktop with BoringTerminal running boringfetch"></a><figcaption><strong>BoringTerminal + boringfetch.</strong> This repository image is an earlier QEMU screenshot. The current physical M68 baseline is proven on Cthulhu at 1920×1080 with the native BoringWM desktop, real USB input and bounded display-damage presentation. <span class="image-note">M68 physical validation: 2026-09-16.</span></figcaption></figure>
 </section>
 
+<section id="development-status" class="section" aria-labelledby="development-heading">
+<div class="repo-panel">
+<div>
+<div class="kicker">GitHub · main</div>
+<h2 id="development-heading">Current development</h2>
+<p id="development-fallback">View the current development history on GitHub.</p>
+<div id="development-details" hidden aria-live="polite">
+<p>Last synchronized development commit: <code id="development-sha"></code> · <time id="development-date"></time></p>
+<p id="development-subject" dir="auto" style="overflow-wrap:anywhere"></p>
+</div>
+<p>Worldnode checks main daily at 20:05 (Europe/Berlin). A development commit is not a physical hardware test; M68 remains the documented Cthulhu reference.</p>
+</div>
+<div class="repo-actions"><a class="btn primary" id="development-link" href="https://github.com/dennishilk/boringos/commits/main/">Development history</a><a class="btn" href="/boringos/live-status.json">Status data</a></div>
+</div>
+</section>
+<script src="/boringos/development-status.js" defer></script>
+
 <section id="from-scratch" class="section">
 <div class="section-heading"><div><div class="kicker">Built from scratch</div><h2>What makes BoringOS an independent operating system?</h2></div><p>BoringOS is not a Linux distribution, BSD variant or desktop shell on top of another OS. Limine boots it, but the kernel, userspace, filesystem and desktop stack are BoringOS components.</p></div>
 <div class="principles">

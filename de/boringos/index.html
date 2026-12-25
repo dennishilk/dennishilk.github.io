@@ -208,6 +208,23 @@
 <figure class="hero-proof-current"><a href="/boringos/boringos-boringfetch-preview.webp" target="_blank" rel="noopener"><img src="/boringos/boringos-boringfetch-preview.webp" width="812" height="638" alt="Nativer BoringOS-Desktop mit BoringTerminal und boringfetch"></a><figcaption><strong>BoringTerminal + boringfetch.</strong> Das Bild ist ein älterer QEMU-Screenshot. Der aktuelle physische M68-Stand ist auf Cthulhu mit 1920×1080, nativem BoringWM-Desktop, echter USB-Eingabe und begrenztem Display-Damage-Present bewiesen. <span class="image-note">M68 Physical Validation: 16.09.2026.</span></figcaption></figure>
 </section>
 
+<section id="development-status" class="section" aria-labelledby="development-heading">
+<div class="repo-panel">
+<div>
+<div class="kicker">GitHub · main</div>
+<h2 id="development-heading">Aktueller Entwicklungsstand</h2>
+<p id="development-fallback">Den aktuellen Entwicklungsverlauf auf GitHub ansehen.</p>
+<div id="development-details" hidden aria-live="polite">
+<p>Letzter synchronisierter Entwicklungscommit: <code id="development-sha"></code> · <time id="development-date"></time></p>
+<p id="development-subject" dir="auto" style="overflow-wrap:anywhere"></p>
+</div>
+<p>Worldnode prüft main täglich um 20:05 Uhr (Europe/Berlin). Ein Entwicklungscommit ist kein physischer Hardwaretest; M68 bleibt die dokumentierte Cthulhu-Referenz.</p>
+</div>
+<div class="repo-actions"><a class="btn primary" id="development-link" href="https://github.com/dennishilk/boringos/commits/main/">Entwicklungsverlauf</a><a class="btn" href="/boringos/live-status.json">Statusdaten</a></div>
+</div>
+</section>
+<script src="/boringos/development-status.js" defer></script>
+
 <section id="from-scratch" class="section">
 <div class="section-heading"><div><div class="kicker">Von Grund auf</div><h2>Was macht BoringOS zu einem eigenständigen Betriebssystem?</h2></div><p>BoringOS ist keine Linux-Distribution, keine BSD-Variante und keine Desktop-Shell auf einem fremden OS. Limine startet das System, aber Kernel, Userspace, Dateisystem und Desktop-Stack sind BoringOS-Komponenten.</p></div>
 <div class="principles">
