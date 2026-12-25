@@ -1,0 +1,16 @@
+/* Scoped article styling; existing site navigation and typography are retained. */
+.hypr-guide { --accent:#a9c5a4; }
+.hypr-hero,.hypr-shot { margin: 0 0 24px; }
+.hypr-hero img,.hypr-shot img { display:block; width:100%; height:auto; border:1px solid #3b4d40; border-radius:12px; }
+.hypr-hero a,.hypr-shot a { display:block; }
+.hypr-hero figcaption,.hypr-shot figcaption { color:var(--muted); line-height:1.55; font-size:13px; margin-top:10px; }
+.hypr-overview { display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; border:1px solid #3b4d40; background:#141c19; border-radius:12px; padding:20px; margin:28px 0 36px; }
+.hypr-overview div {display:flex;flex-direction:column;gap:4px;}
+.hypr-overview div span {font-size:13px;color:var(--muted);}
+.hypr-overview a,.hypr-cta {color:#b8d5b3;font-weight:650;}
+.hypr-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+.hypr-guide table { width:100%; border-collapse:collapse; font-size:15px; margin:20px 0 28px; }
+.hypr-guide th,.hypr-guide td { text-align:left; vertical-align:top; border-bottom:1px solid #34463a; padding:10px 8px; }
+.hypr-guide pre { white-space:pre; overflow-x:auto; }
+.hypr-guide .article-copy h2 {scroll-margin-top:100px;}
+@media(max-width:600px){.hypr-pair{grid-template-columns:1fr;}.hypr-overview{align-items:flex-start;flex-direction:column;}}
