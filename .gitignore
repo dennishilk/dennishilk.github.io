@@ -14,3 +14,7 @@ world-observer/dashboard/latest/ocean-buoy-observer.json
 
 # Retired Snakkie 0.2 model/runtime files stay ignored; never clean them via Git.
 /assets/snakkie/local-ai/
+
+# BoringOS Worldnode runtime export (never commit mutable build evidence)
+/boringos/live-status.json
+/boringos/live-assets/

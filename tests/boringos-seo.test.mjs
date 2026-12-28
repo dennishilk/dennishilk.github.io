@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -87,4 +88,63 @@ test("BoringOS language pair stays reciprocal and canonical", () => {
   assert.equal(canonical(de), "https://www.dennishilk.com/de/boringos/");
   assert.match(en, /hreflang="de" href="https:\/\/www\.dennishilk\.com\/de\/boringos\/"/);
   assert.match(de, /hreflang="en" href="https:\/\/www\.dennishilk\.com\/boringos\/"/);
+});
+
+test("dashboard snapshot preserves separate source, build and physical evidence", () => {
+  const d = JSON.parse(read("boringos/dashboard-snapshot.json"));
+  assert.equal(d.repository, "dennishilk/boringos");
+  assert.notEqual(d.commit.sha, d.latest_verified_live_build.commit);
+  assert.notEqual(d.project.physical_reference.commit, d.latest_verified_live_build.commit);
+  assert.equal(d.latest_verified_live_build.tests.physical, "not-tested");
+  assert.equal(d.latest_verified_live_build.tests.ventoy, "not-tested");
+  assert.equal(d.changelog_source_commit, d.commit.sha);
+  assert.ok(d.changelog_text.en && d.changelog_text.de);
+  for (const html of [en,de]) {
+    for (const id of ["development-status","dashboard-evidence","dashboard-roadmap","dashboard-screenshots","dashboard-changelog"]) {
+      assert.equal(html.split('id="'+id+'"').length,2);
+    }
+    assert.match(html,/href="\/boringos\/dashboard-snapshot\.json"/);
+    assert.doesNotMatch(html,/href="\/boringos\/live-status\.json"/);
+  }
+});
+test("local screenshot proof matches upstream digest", () => {
+  const d = JSON.parse(read("boringos/dashboard-snapshot.json"));
+  for (const item of d.screenshots.items) {
+    const file = d.local_screenshots[item.sha256];
+    assert.match(file, /^\/boringos\/dashboard-media\/[a-zA-Z0-9_.-]+\.png$/);
+    const bytes = fs.readFileSync(path.join(root,file.slice(1)));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), item.sha256);
+    assert.equal(bytes.readUInt32BE(16), item.width);
+    assert.equal(bytes.readUInt32BE(20), item.height);
+  }
+});
+
+test("dashboard renders commit-only, full and unavailable feeds without mislabeling evidence", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const snapshot = JSON.parse(read("boringos/dashboard-snapshot.json"));
+  const js = read("boringos/development-status.js");
+  class Element {
+    constructor(tag) { this.tag = tag; this.children = []; this.textContent = ""; this.hidden = false; }
+    append(...items) { this.children.push(...items); }
+    addEventListener() {}
+    get childElementCount() { return this.children.length; }
+  }
+  for (const [mode,lang] of [["legacy","en"],["full","de"],["missing","en"],["expired","de"]]) {
+    const ids = new Map();
+    const get = id => { if (!ids.has(id)) ids.set(id,new Element("div")); return ids.get(id); };
+    const live = structuredClone(snapshot);
+    if (mode === "expired") live.latest_verified_live_build.artifact.expires_at = "2020-01-01T00:00:00Z";
+    const document = { documentElement:{lang},getElementById:get,createElement:tag=>new Element(tag),createTextNode:text=>String(text) };
+    const fetch = async url => ({ok:!url.includes("live-status")||mode!=="missing",json:async()=>url.includes("snapshot")?snapshot:mode==="legacy"?{schema_version:1,repository:snapshot.repository,branch:"main",commit:snapshot.commit}:live});
+    runInNewContext(js,{document,fetch,AbortSignal,Intl,Date});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(get("dashboard-evidence").childElementCount,6,mode);
+    assert.equal(get("dashboard-roadmap").childElementCount,7,mode);
+    assert.equal(get("dashboard-screenshots").childElementCount,2,mode);
+    assert.equal(get("dashboard-changelog").childElementCount,4,mode);
+    if (mode==="legacy") assert.match(get("development-fallback").textContent,/extended server feed not available/);
+    if (mode==="missing") assert.match(get("development-fallback").textContent,/Live feed unavailable/);
+    if (mode==="full") assert.match(get("development-fallback").textContent,/Server-Feed/);
+    if (mode==="expired") assert.doesNotMatch(JSON.stringify(get("dashboard-evidence")),/\/artifacts\//);
+  }
 });

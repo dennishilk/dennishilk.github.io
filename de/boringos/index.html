@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Eigenständiges x86_64-Betriebssystem mit BoringKernel, BoringFS, nativem C-Userspace und BoringWM. Physisch mit 1920×1080 getestet.">
 <meta name="twitter:image" content="https://www.dennishilk.com/boringos/boringos-boringfetch-preview.webp">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/boringos/boringos.css?v=3">
+<link rel="stylesheet" href="/boringos/boringos.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -192,7 +192,7 @@
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="shell-topbar">
 <a class="brand" href="/de/"><span class="brand-mark">boring&gt;</span><span>BoringOS <small>eigenständiges Systemprojekt</small></span></a>
-<nav class="topnav"><a href="#from-scratch">Von Grund auf</a><a href="#physical">Physisch</a><a href="#desktop">Desktop</a><a href="#graphics">Grafik</a><a href="#roadmap">Roadmap</a><span class="lang-switch"><a href="/boringos/">EN</a><a href="/de/boringos/" aria-current="page">DE</a></span></nav>
+<nav class="topnav"><a href="#development-status">Entwicklung</a><a href="#from-scratch">Von Grund auf</a><a href="#physical">Physisch</a><a href="#desktop">Desktop</a><a href="#graphics">Grafik</a><a href="#roadmap">Roadmap</a><span class="lang-switch"><a href="/boringos/">EN</a><a href="/de/boringos/" aria-current="page">DE</a></span></nav>
 </header>
 <main id="main" class="page">
 
@@ -202,28 +202,30 @@
 <h1>Boring<span>OS</span></h1>
 <p>Ein eigenständiges x86_64-Desktop-Betriebssystem von Grund auf in C — kein Linux, kein BSD und kein Wrapper um einen fremden Kernel. BoringOS besitzt mit BoringKernel einen eigenen Kernel, das schreibbare BoringFS, einen nativen Ring-3-Userspace, einen eigenen Display-Service und BoringWM. Der aktuelle physische M68-Stand bootet diesen Stack auf Cthulhu mit 1920×1080, echter USB-Tastatur und Maus, begrenztem Display-Damage-Present und dem bewiesenen persistenten USB-Root-Lifecycle.<span class="motto">boring is not a bug. it's the entire operating system now.</span></p>
 <div class="hero-actions"><a class="btn primary" href="https://github.com/dennishilk/boringos">Quellcode auf GitHub</a><a class="btn" href="https://github.com/dennishilk/boringos/commit/7a9594508bc02b6a5c8d5d13c2ed5c858c9cb54e">M68 Physical Commit</a><a class="btn" href="https://github.com/dennishilk/boringos/blob/main/README.de.md">Aktuelle README</a></div>
-<ul class="status-chips"><li><strong>PHYSICAL</strong> 1920×1080 Desktop</li><li><strong>PHYSICAL</strong> Multi-xHCI + USB-Hub</li><li><strong>PHYSICAL</strong> Tastatur + Maus</li><li><strong>LIVE</strong> begrenzter Display-Damage</li><li><strong>LIVE</strong> persistentes BoringFS</li><li><strong>LIVE</strong> Reboot + ACPI S5</li></ul>
+<ul class="status-chips"><li><strong>PHYSICAL</strong> 1920×1080 Desktop</li><li><strong>PHYSICAL</strong> Multi-xHCI + USB-Hub</li><li><strong>PHYSICAL</strong> Tastatur + Maus</li><li><strong>M68</strong> begrenzter Display-Damage</li><li><strong>M68</strong> persistentes BoringFS</li><li><strong>M68</strong> Reboot + ACPI S5</li></ul>
 <p class="hero-note">Die physisch abgenommene M68-Referenz mit 1920×1080 ist Commit <code>7a9594508bc02b6a5c8d5d13c2ed5c858c9cb54e</code>. Der frühere physisch abgenommene Low-Latency-Cursor-/Fokuspfad ist <code>c5ded88e3d473162b94f963d9509394246ef782c</code>. Die Entwicklung läuft auf <code>main</code>; physische Checkpoints bleiben über ihre exakten Commits nachvollziehbar.</p>
 </div>
 <figure class="hero-proof-current"><a href="/boringos/boringos-boringfetch-preview.webp" target="_blank" rel="noopener"><img src="/boringos/boringos-boringfetch-preview.webp" width="812" height="638" alt="Nativer BoringOS-Desktop mit BoringTerminal und boringfetch"></a><figcaption><strong>BoringTerminal + boringfetch.</strong> Das Bild ist ein älterer QEMU-Screenshot. Der aktuelle physische M68-Stand ist auf Cthulhu mit 1920×1080, nativem BoringWM-Desktop, echter USB-Eingabe und begrenztem Display-Damage-Present bewiesen. <span class="image-note">M68 Physical Validation: 16.09.2026.</span></figcaption></figure>
 </section>
 
-<section id="development-status" class="section" aria-labelledby="development-heading">
-<div class="repo-panel">
-<div>
-<div class="kicker">GitHub · main</div>
-<h2 id="development-heading">Aktueller Entwicklungsstand</h2>
-<p id="development-fallback">Den aktuellen Entwicklungsverlauf auf GitHub ansehen.</p>
-<div id="development-details" hidden aria-live="polite">
-<p>Letzter synchronisierter Entwicklungscommit: <code id="development-sha"></code> · <time id="development-date"></time></p>
-<p id="development-subject" dir="auto" style="overflow-wrap:anywhere"></p>
+<section id="development-status" class="section dashboard" aria-labelledby="development-heading">
+<div class="section-heading dashboard-heading"><div><div class="kicker">GitHub · main</div><h2 id="development-heading">Live-Entwicklungsdashboard</h2></div><p>Quellcode, verifizierter ISO-Build und physische Referenz werden separat dokumentiert.</p></div>
+<p class="dashboard-notice" id="development-fallback" role="status">Daten werden geladen. Alternativ: Entwicklungsverlauf auf GitHub.</p>
+<noscript><p>Ohne JavaScript bleiben der dokumentierte M68-Hardwarestand und die übrigen Seiteninhalte verfügbar.</p></noscript>
+<div id="development-details" hidden>
+<div class="dashboard-source">
+<div><span class="dashboard-label">Aktueller Quellcommit</span><p><code id="development-sha"></code> · <time id="development-date"></time></p><p id="development-subject" dir="auto"></p></div>
+<div class="repo-actions"><a class="btn primary" id="development-link" href="https://github.com/dennishilk/boringos/commits/main/">Entwicklungsverlauf</a><a class="btn" id="development-data-link" href="/boringos/dashboard-snapshot.json">Statusdaten (Snapshot)</a></div>
 </div>
-<p>Worldnode prüft main täglich um 20:05 Uhr (Europe/Berlin). Ein Entwicklungscommit ist kein physischer Hardwaretest; M68 bleibt die dokumentierte Cthulhu-Referenz.</p>
+<div id="dashboard-evidence" class="dashboard-grid"></div>
+<div id="dashboard-notes"></div>
+<div class="dashboard-subsection"><h3>Implementierung und Grenzen</h3><div id="dashboard-features" class="dashboard-grid features"></div><div id="dashboard-limits"></div></div>
 </div>
-<div class="repo-actions"><a class="btn primary" id="development-link" href="https://github.com/dennishilk/boringos/commits/main/">Entwicklungsverlauf</a><a class="btn" href="/boringos/live-status.json">Statusdaten</a></div>
-</div>
+<div class="dashboard-subsection" id="roadmap"><h3>Roadmap</h3><div id="dashboard-roadmap" class="roadmap"></div><p id="dashboard-roadmap-fallback"><a href="https://github.com/dennishilk/boringos/blob/main/website/roadmap.json">Roadmap (GitHub)</a></p></div>
+<div class="dashboard-subsection"><h3>QEMU-Screenshots</h3><div id="dashboard-screenshots" class="dashboard-gallery"></div><p><a id="dashboard-gallery-link" href="https://github.com/dennishilk/boringos/tree/main/website/screenshots">Screenshot-Nachweise (GitHub)</a></p></div>
+<div class="dashboard-subsection"><h3>Entwicklungschronik</h3><div id="dashboard-changelog" class="dashboard-chronicle"></div><p><a id="dashboard-changelog-link" href="https://github.com/dennishilk/boringos/blob/main/website/changelog-de.md">Entwicklungschronik (GitHub)</a></p></div>
 </section>
-<script src="/boringos/development-status.js" defer></script>
+<script src="/boringos/development-status.js?v=4" defer></script>
 
 <section id="from-scratch" class="section">
 <div class="section-heading"><div><div class="kicker">Von Grund auf</div><h2>Was macht BoringOS zu einem eigenständigen Betriebssystem?</h2></div><p>BoringOS ist keine Linux-Distribution, keine BSD-Variante und keine Desktop-Shell auf einem fremden OS. Limine startet das System, aber Kernel, Userspace, Dateisystem und Desktop-Stack sind BoringOS-Komponenten.</p></div>
@@ -283,23 +285,20 @@
 </div>
 </section>
 
-<section id="roadmap" class="section">
-<div class="section-heading"><div><div class="kicker">06 · Nach M68</div><h2>Höhere Auflösung und begrenzter Display-Damage sind bewiesen. Jetzt wird das System breiter.</h2></div><p>M61–M66 etablierten Desktop, Persistenz und USB/HID. Der Cursor-/Fokus-Fix machte den Pointer physisch direkt, und M68 ergänzt einen physisch getesteten 1920×1080-Desktop sowie begrenzten Client-/Layout-Damage.</p></div>
+<section id="physical-history" class="section">
+<div class="section-heading"><div><div class="kicker">06 · Physische Entwicklung bis M68</div><h2>Historische Meilensteine der Hardware-Entwicklung.</h2></div><p>M61–M66 etablierten Desktop, Persistenz und USB/HID. Der Cursor-/Fokus-Fix machte den Pointer physisch direkt, und M68 ergänzt einen physisch getesteten 1920×1080-Desktop sowie begrenzten Client-/Layout-Damage.</p></div>
 <div class="roadmap-overview"><div class="roadmap-stat"><strong>M68</strong><span>aktueller physischer Desktop-Meilenstein</span></div><div class="roadmap-stat"><strong>1920×1080</strong><span>physisch auf Cthulhu getestet</span></div><div class="roadmap-stat"><strong>BOUNDED DAMAGE</strong><span>Client + Layout Present</span></div></div>
 <div class="roadmap">
 <article class="roadmap-stage complete"><div class="stage-head"><div><h3>M61–M63 · Desktop, Kapazität und Persistenz</h3><p>Nativer Ring-3-Desktop, dynamische Prozess-/Task-Objekte, schreibbare USB-Root-Persistenz, echter Reboot und ACPI-S5-Shutdown.</p></div><span class="stage-status">FERTIG</span></div></article>
 <article class="roadmap-stage complete"><div class="stage-head"><div><h3>M64–M66 · Multi-xHCI + Hub + physische Maus</h3><p>Unabhängige USB-Controller, echte Genesys-Hub-Enumeration und Downstream-ROCCAT-Maus bis in BoringWM.</p></div><span class="stage-status">FERTIG</span></div></article>
 <article class="roadmap-stage complete"><div class="stage-head"><div><h3>Cursor-/Fokus-Latenz · physischer Cthulhu-Fix</h3><p>Begrenzte Cursor-Presents, input-first Fokusbehandlung und deferred/coalesced Border-Paints beseitigten die beobachteten Pointer-Stalls.</p></div><span class="stage-status">PHYSICAL PASS</span></div></article>
 <article class="roadmap-stage complete"><div class="stage-head"><div><h3>M68 · 1920×1080 + begrenzter Display-Damage</h3><p>Höhere Firmware-Framebuffer-Auflösung plus begrenzte Client-/Layout-Komposition und -Präsentation, physisch auf Cthulhu getestet.</p></div><span class="stage-status">PHYSICAL PASS</span></div></article>
-<article class="roadmap-stage next"><div class="stage-head"><div><h3>Nächstes · breitere Software-Grafik und Speichernutzung</h3><p>Weitere vermeidbare Full-Frame-Arbeit reduzieren und Cthulhus installierte 32 GiB praktischer nutzen, ohne den bewiesenen Desktop zu schwächen.</p></div><span class="stage-status">NÄCHSTES</span></div></article>
-<article class="roadmap-stage future"><div class="stage-head"><div><h3>Geparktes Input-Polish · Typematic + DE-Layout</h3><p>Held-key repeat und ein richtiges deutsches Tastaturlayout bleiben separates Input-Polish statt Blocker der aktuellen Desktop-Basis.</p></div><span class="stage-status">SPÄTER</span></div></article>
-<article class="roadmap-stage future"><div class="stage-head"><div><h3>Später · Netzwerk, NVMe, Audio, SMP und nativer GPU-Support</h3><p>Diese größeren Systembereiche liegen weiterhin hinter der aktuell physisch bewiesenen Desktop- und Storage-Basis.</p></div><span class="stage-status">SPÄTER</span></div></article>
 </div>
 </section>
 
 <section class="section">
 <div class="section-heading"><div><div class="kicker">07 · Aktuelle Grenzen</div><h2>Die verbliebenen Ecken sind klar abgegrenzt.</h2></div><p>Die echte Maschine liefert inzwischen einen stabilen Desktop-Baseline-Test und macht die nächsten Baustellen sehr konkret.</p></div>
-<div class="principles"><article class="principle"><h3>Tastatur</h3><p>Gehaltene USB-Tasten wiederholen noch nicht zuverlässig typematisch; außerdem ist die aktuelle Belegung praktisch ENG/US statt eines fertigen DE-Layouts.</p></article><article class="principle"><h3>Grafik</h3><p>1920×1080 ist physisch getestet, mehrere Fenster können dort aber weiterhin spürbar fordernd sein. Native 3440×1440 und GPU-Beschleunigung sind nicht implementiert.</p></article><article class="principle"><h3>Speicher</h3><p>Cthulhu besitzt 32 GiB RAM und BoringOS erkennt sie per SMBIOS; die vollständige praktische Nutzung dieser Kapazität ist noch zukünftige Arbeit.</p></article><article class="principle"><h3>Systembreite</h3><p>Noch kein Netzwerk, Audio, NVMe oder SMP-Runtime und kein nativer GPU-Treiber. BoringOS behauptet nur Support, der tatsächlich implementiert und getestet ist.</p></article></div>
+<div class="principles"><article class="principle"><h3>Tastatur</h3><p>Gehaltene USB-Tasten wiederholen noch nicht zuverlässig typematisch; außerdem ist die aktuelle Belegung praktisch ENG/US statt eines fertigen DE-Layouts.</p></article><article class="principle"><h3>Grafik</h3><p>1920×1080 ist physisch getestet, mehrere Fenster können dort aber weiterhin spürbar fordernd sein. Native 3440×1440 und GPU-Beschleunigung sind nicht implementiert.</p></article><article class="principle"><h3>Speicher</h3><p>Cthulhu besitzt 32 GiB RAM und BoringOS erkennt sie per SMBIOS; die vollständige praktische Nutzung dieser Kapazität ist noch zukünftige Arbeit.</p></article><article class="principle"><h3>Systembreite</h3><p>M69 brachte Netzwerkgrundlagen in QEMU (E1000, DHCP, ARP, IPv4 und ICMP). DNS-End-to-End, TCP, physisches Ethernet, Audio, NVMe, SMP und native GPU-Treiber waren am dokumentierten M69-Stand noch offen. Aktuelle Details stehen im Dashboard.</p></article></div>
 </section>
 
 <section id="faq" class="section">
