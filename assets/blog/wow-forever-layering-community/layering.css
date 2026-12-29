@@ -42,3 +42,15 @@
 .layer-story .article-copy .sources li{font-size:15px;line-height:1.6}
 @media(max-width:1000px){.layer-hero,.layer-stats{max-width:730px;margin-left:auto;margin-right:auto}}
 @media(max-width:650px){.layer-stats{grid-template-columns:1fr;gap:8px}.layer-stat{padding:14px}.layer-stat strong{font-size:24px}.layer-stat span{margin-top:5px}.layer-figure{padding:12px}.layer-models{grid-template-columns:1fr}.layer-model{padding:12px}.layer-timeline{grid-template-columns:1fr 28px 1fr}.layer-timeline .layer-node{font-size:12px;padding:8px 4px}.layer-quote{font-size:22px;padding:14px 18px}}
+
+/* Original gameplay screenshots: same viewpoint, no cropping; click for full resolution. */
+.layer-story .article-copy .layer-photo{margin:24px 0 30px;min-width:0}
+.layer-story .layer-photo a{display:block;width:fit-content;max-width:100%;margin-inline:auto}
+.layer-story .layer-photo img{display:block;max-width:100%;height:auto;border-radius:8px;outline:1px solid #29394b}
+.layer-story .layer-photo a:focus-visible{outline:2px solid #76d2fa;outline-offset:4px;border-radius:8px}
+.layer-story .layer-photo figcaption{color:#a9b7c8;font-size:14px;line-height:1.55;margin-top:12px}
+.layer-story .layer-photo-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 12px}
+.layer-story .article-copy .layer-photo-comparison .layer-photo{margin:0;padding:10px;border:1px solid #29394b;border-radius:10px;background:#121b26}
+.layer-story .layer-photo-comparison .layer-photo img{width:100%;max-width:100%;height:auto}
+.layer-story .article-copy .layer-photo-note{font-size:13px;line-height:1.6;color:#a9b7c8;margin:0 0 24px}
+@media(max-width:650px){.layer-story .layer-photo-comparison{grid-template-columns:1fr;gap:12px}.layer-story .article-copy .layer-photo-comparison .layer-photo{padding:9px}}
