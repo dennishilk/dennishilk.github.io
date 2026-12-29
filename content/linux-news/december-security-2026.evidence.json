@@ -1,0 +1,71 @@
+{
+  "checked": "2026-12-29",
+  "scope": "Public-source editorial evidence; no live Worldnode, Galaxy account, user token or production infrastructure inspection.",
+  "ansibleGalaxy": {
+    "official": "https://github.com/ansible-community/status-page/issues/42",
+    "officialNoticeChecked": "2026-12-28T14:20:00Z",
+    "disclosure": "https://lava.security/blog/ansible-galaxy-compromise",
+    "analysis": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+    "knownWindow": [
+      "2026-12-07",
+      "2026-12-26"
+    ],
+    "recoveredCollectionVersions": 1026,
+    "comparedToGitTag": 374,
+    "reviewedAgainstPreviousVersion": 652,
+    "maliciousAlterationsObservedInRecoveredInstallableVersions": 0,
+    "limits": [
+      "Only recoverable artifacts were covered.",
+      "Actual theft or misuse of user GitHub OAuth tokens is unconfirmed.",
+      "Latest official notice confirms Galaxy incident and containment but not final root cause or comprehensive download integrity."
+    ],
+    "suspiciousUploadsReported": 14,
+    "uploadWindowMinutesApprox": 11
+  },
+  "anacron": {
+    "cve": "CVE-2026-159651",
+    "sources": [
+      "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+      "https://ubuntu.com/security/CVE-2026-159651",
+      "https://ubuntu.com/security/notices/USN-9926-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-159651",
+      "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor"
+    ],
+    "cvss": {
+      "version": "3.1",
+      "score": 7.0,
+      "scope": "local"
+    },
+    "releaseSpecific": {
+      "debian-bookworm": {
+        "version": "2.3-36",
+        "status": "not affected"
+      },
+      "debian-trixie": {
+        "version": "2.3-43",
+        "status": "not affected"
+      },
+      "debian-forky-sid": {
+        "version": "2.3-53.1",
+        "status": "fixed"
+      },
+      "ubuntu-stonking": {
+        "version": "2.3-50ubuntu1.1",
+        "status": "fixed",
+        "notice": "USN-9926-1"
+      },
+      "ubuntu-listed-lts": {
+        "status": "not affected"
+      },
+      "kali": {
+        "version": "2.3-53.1",
+        "status": "reported fixed by Tenable; secondary source"
+      }
+    },
+    "limits": [
+      "Package origin and historical installs matter; no cross-distribution numeric threshold.",
+      "Fixing a package does not rule out prior misuse.",
+      "No local live system inspection."
+    ]
+  }
+}

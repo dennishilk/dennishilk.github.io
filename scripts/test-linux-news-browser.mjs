@@ -10,7 +10,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const output=process.env.LINUX_NEWS_QA||'/tmp/linux-news-browser-qa';
 await mkdir(output,{recursive:true});
 const {chromium}=await import(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright/index.mjs':'playwright');
-const specs=JSON.parse(await readFile(resolve(root,'content/linux-news/articles.json'),'utf8')).filter(a=>!process.argv.includes('--audio-only')||a.topic==='linux-audio-rescue');
+const specs=JSON.parse(await readFile(resolve(root,'content/linux-news/articles.json'),'utf8')).filter(a=>(!process.argv.includes('--audio-only')||a.topic==='linux-audio-rescue')&&(!process.argv.includes('--dec-security-only')||a.articleClass==='dec-security'));
 const widths=[320,390,650,768,1024,1440,2048],report={browser:'Chromium',articleViews:[],indexViews:[],interactions:[],errors:[]};
 const server=createServer(async(req,res)=>{
   try{
@@ -51,7 +51,7 @@ try{
       await page.setViewportSize({width,height});await page.goto(origin+route);await page.locator('.news-hero img').evaluate(img=>img.decode());
       await page.screenshot({path:output+'/'+a.lang+'-'+a.topic+'-'+name+'.jpg',type:'jpeg',quality:80,fullPage:true});
     }
-    const target=a.topic==='mint-27'?'check':a.topic==='virtualbox-future'?(a.lang==='de'?'entscheidung':'decision'):a.topic==='radeon-legacy-vulkan'?'sparse':a.topic==='gog-galaxy-linux'?'steam-deck':a.topic==='epic-games-launcher-linux'?'wine-proton':a.topic==='linux-audio-rescue'?'services':a.topic==='worldnode-nginx'?'worldnode':a.topic==='ai-linux-kernel-948'?'numbers':a.topic==='plasma-68-wayland'?'readiness':a.topic==='windows-10-esu-2027'?(a.lang==='de'?'entscheidung':'decision'):'fix-status';
+    const target=a.topic==='ansible-galaxy-breach'?'exposure':a.topic==='anacron-backdoor'?'check':a.topic==='mint-27'?'check':a.topic==='virtualbox-future'?(a.lang==='de'?'entscheidung':'decision'):a.topic==='radeon-legacy-vulkan'?'sparse':a.topic==='gog-galaxy-linux'?'steam-deck':a.topic==='epic-games-launcher-linux'?'wine-proton':a.topic==='linux-audio-rescue'?'services':a.topic==='worldnode-nginx'?'worldnode':a.topic==='ai-linux-kernel-948'?'numbers':a.topic==='plasma-68-wayland'?'readiness':a.topic==='windows-10-esu-2027'?(a.lang==='de'?'entscheidung':'decision'):'fix-status';
     await page.locator('.mobile-toc summary').click();
     await page.locator('.mobile-toc a[href="#'+target+'"]').click();
     assert.ok(page.url().endsWith('#'+target));
@@ -59,6 +59,38 @@ try{
     report.interactions.push(a.lang+': mobile TOC target remains below sticky header');
     await page.setViewportSize({width:1440,height:1050});
     await page.goto(origin+route);await page.locator('.desktop-toc a[href="#'+target+'"]').click();assert.ok(page.url().endsWith('#'+target));
+    if(a.articleClass==='dec-security'){
+      const lab=page.locator('[data-incident-check]'),checks=lab.locator('input[data-choice]');
+      const keys=await checks.evaluateAll(xs=>xs.map(x=>x.dataset.choice));
+      assert.ok(keys.length>=4);
+      const visible=()=>lab.locator('[data-advice]:visible').evaluateAll(xs=>xs.map(x=>x.dataset.advice));
+      assert.deepEqual(await visible(),keys);
+      const requests=[];const listener=request=>requests.push(request.url());
+      page.on('request',listener);
+      try{
+        await page.context().setOffline(true);
+        for(let i=0;i<keys.length;i++){
+          await checks.nth(i).focus();await page.keyboard.press('Space');
+          assert.deepEqual(await visible(),[keys[i]]);
+          await checks.nth(i).uncheck();assert.deepEqual(await visible(),keys);
+        }
+        await checks.first().check();await checks.last().check();
+        assert.deepEqual(await visible(),[keys[0],keys.at(-1)]);
+        await lab.locator('[data-choice-reset]').focus();await page.keyboard.press('Enter');
+        assert.equal(await lab.locator('input[data-choice]:checked').count(),0);
+        assert.equal(await page.locator(':focus').getAttribute('data-choice'),keys[0]);
+        assert.deepEqual(await visible(),keys);assert.deepEqual(requests,[]);
+      }finally{page.off('request',listener);await page.context().setOffline(false);}
+      const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+      await noJS.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+      try{
+        const fallback=await noJS.newPage();await fallback.goto(origin+route);
+        assert.equal(await fallback.locator('[data-advice]:visible').count(),keys.length);
+        assert.equal(await fallback.locator('[data-choice-reset]').isVisible(),false);
+        assert.ok(await fallback.locator('#sources').isVisible());
+      }finally{await noJS.close();}
+      report.interactions.push(a.lang+' '+a.topic+': all incident choices, multiple selection, keyboard reset, offline privacy and no-JavaScript fallback');
+    }
     if(a.topic==='windows-10-esu-2027'){
       const lab=page.locator('[data-esu-lab]'),form=lab.locator('form');
       const result=lab.locator('.esu-result'),title=result.locator('h3');
@@ -190,7 +222,7 @@ try{
     assert.ok(page.url().includes('/blog/'+a.alternate+'/'));
     report.interactions.push(a.lang+': desktop TOC and reciprocal language switch');
   }
-  for(const lang of ['en','de']){
+  for(const lang of (process.argv.includes('--articles-only')?[]:['en','de'])){
     const prefix=lang==='de'?'/de':'',a=specs.find(x=>x.lang===lang);
     await page.goto(origin+prefix+'/blog/');
     for(const width of widths){await page.setViewportSize({width,height:1050});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+' index overflow '+width);report.indexViews.push({language:lang,width});}

@@ -13,7 +13,7 @@ const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].ma
 
 for(const a of specs){
   const prefix=a.lang==='de'?'de/':'',path=prefix+'blog/'+a.slug+'/index.html',url=origin+'/'+prefix+'blog/'+a.slug+'/';
-  test(a.lang+': publication metadata, reciprocal routes and distribution agree',()=>{
+  test(a.lang+' '+a.topic+': publication metadata, reciprocal routes and distribution agree',()=>{
     const html=read(path),article=data(html)['@graph'].find(n=>n['@type']==='BlogPosting');
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
     assert.equal(article.url,url);assert.equal(article.inLanguage,a.lang);
@@ -33,7 +33,7 @@ for(const a of specs){
     assert.ok(sitemapEntry);assert.ok(sitemapEntry.includes('<lastmod>'+a.modified+'</lastmod>'));
     for(const lang of ['en','de','x-default'])assert.ok(sitemapEntry.includes('hreflang="'+lang+'"'));
   });
-  test(a.lang+': all local links, assets, fragments and accessible figures resolve',()=>{
+  test(a.lang+' '+a.topic+': all local links, assets, fragments and accessible figures resolve',()=>{
     const html=read(path),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size,ids.length,'duplicate ID');
     for(const tag of [...html.matchAll(/<(?:a|img|source|link|script)\b[^>]*>/g)].map(m=>attrs(m[0]))){
@@ -52,13 +52,43 @@ for(const a of specs){
     const social=readFileSync(new URL(a.socialImage?.slice(1)||'assets/blog/linux-news/'+a.topic+'-social-'+a.lang+'.png',root));
     assert.equal(social.subarray(1,4).toString(),'PNG');assert.equal(social.readUInt32BE(16),1200);assert.equal(social.readUInt32BE(20),630);
   });
-  test(a.lang+': copyable commands are diagnostic and repair prerequisites precede recovery',()=>{
+  test(a.lang+' '+a.topic+': copyable commands are diagnostic and repair prerequisites precede recovery',()=>{
     const body=read('content/linux-news/'+a.topic+'.'+a.lang+'.fragment');
     const commands=[...body.matchAll(/<pre\b[^>]*><code[^>]*>([\s\S]*?)<\/code><\/pre>/g)].map(m=>m[1].trim());
     // November features have operational checks in linux-deep-dives.test.mjs
     // and interactive checks in the shared browser suite.
     // Their copyable commands carry data-copy and keyboard-focus attributes.
     if(['apt-cve-2026-109518','ai-linux-kernel-948','plasma-68-wayland'].includes(a.topic))return;
+    if(['ansible-galaxy-breach','anacron-backdoor'].includes(a.topic)){
+      const html=read(path);
+      assert.ok(html.includes('datetime="'+a.checked+'"'));
+      assert.ok(html.indexOf('class="news-status"')<html.indexOf('class="news-hero"'));
+      assert.ok(body.includes('data-incident-check'));
+      assert.ok(body.includes('class="incident-timeline"'));
+      assert.ok(body.includes('id="faq"'));
+      const choices=[...body.matchAll(/data-choice="([^"]+)"/g)].map(m=>m[1]);
+      const advice=[...body.matchAll(/data-advice="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(choices,advice);
+      assert.ok(choices.length>=4);
+      assert.ok(!/<div\b[^>]*data-advice="[^"]+"[^>]*\bhidden\b/.test(body),'all advice works without JS');
+      for(const source of a.sourceUrls)assert.ok(html.includes('href="'+source+'"'),source);
+      if(a.topic==='ansible-galaxy-breach'){
+        for(const count of ['1.026','1,026'].filter(x=>a.lang==='de'?x.includes('.'):x.includes(',')))assert.ok(body.includes(count));
+        assert.match(body,/374/);assert.match(body,/652/);
+        assert.ok(body.includes('https://github.com/settings/applications'));
+        assert.ok(body.includes('ansible-galaxy collection list'));
+        assert.ok(body.includes('sha256sum -- ./collection-original.tar.gz'));
+        assert.ok(body.includes('/blog/anacron-backdoor-cve-2026-159651/'));
+        assert.ok(!commands.some(c=>/ansible-galaxy (?:collection|role) (?:install|download)|sudo|curl|wget/.test(c)));
+      }else{
+        for(const version of ['2.3-43','2.3-36','2.3-53.1','2.3-50ubuntu1.1','CVE-2026-159651','USN-9926-1'])assert.ok(body.includes(version),version);
+        assert.ok(body.includes('apt-cache policy anacron'));
+        assert.ok(body.includes('apt-get -s install --only-upgrade anacron'));
+        assert.ok(body.includes('/blog/ansible-galaxy-breach-2026/'));
+        assert.ok(!commands.some(c=>/sudo|curl|wget|apt-get (?!-s)/.test(c)));
+      }
+      return;
+    }
     if(['mint-27','virtualbox-future','radeon-legacy-vulkan'].includes(a.topic)){
       const html=read(path);
       assert.ok(html.includes('datetime="'+a.checked+'"'));
@@ -201,4 +231,40 @@ test('Decision Lab chooses routes and prerequisites from the actual answers',()=
     [{edition:'other',apps:'yes'},'verify',['office','win11','windowsWorkload']],
   ];
   for(const [answers,route,notes] of cases)assert.deepEqual(recommend({...defaults,...answers}),{route,notes});
+});
+
+test('December incident guide filters combinations, resets and needs no external APIs', async()=>{
+  const {runInNewContext}=await import('node:vm');
+  const source=read('assets/blog/december-security-2026/incident.js');
+  for(const lang of ['en','de']){
+    for(const keys of [['oauth','publisher','downloads','unknown'],['stable','rolling','ubuntu','lts','other']]){
+      const element=(extra={})=>({
+        hidden:false,events:{},...extra,
+        addEventListener(name,fn){this.events[name]=fn;},
+        focus(){this.focused=true;}
+      });
+      const inputs=keys.map(choice=>element({dataset:{choice},checked:false}));
+      const advice=keys.map(key=>element({dataset:{advice:key}}));
+      const status=element({textContent:''}),reset=element({hidden:true});
+      const check={
+        querySelectorAll(s){return s==='input[data-choice]'?inputs:advice;},
+        querySelector(s){return s==='[data-choice-status]'?status:reset;}
+      };
+      // The script receives only a document; no storage or networking APIs exist in the fixture.
+      runInNewContext(source,{document:{documentElement:{lang},querySelectorAll:()=>[check]}});
+      const visible=()=>advice.filter(p=>!p.hidden).map(p=>p.dataset.advice);
+      assert.deepEqual(visible(),keys);assert.equal(reset.hidden,false);
+      for(const input of inputs){
+        input.checked=true;input.events.change();
+        assert.deepEqual(visible(),[input.dataset.choice]);
+        input.checked=false;input.events.change();
+        assert.deepEqual(visible(),keys);
+      }
+      inputs[0].checked=true;inputs.at(-1).checked=true;inputs[0].events.change();
+      assert.deepEqual(visible(),[keys[0],keys.at(-1)]);
+      reset.events.click();assert.deepEqual(visible(),keys);assert.ok(inputs.every(i=>!i.checked));
+      assert.ok(inputs[0].focused);
+      assert.match(status.textContent,/keine Entwarnung|not an all-clear/);
+    }
+  }
 });

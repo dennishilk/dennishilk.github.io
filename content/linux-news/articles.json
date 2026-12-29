@@ -1538,5 +1538,271 @@
         "label": "Computer Museum"
       }
     ]
+  },
+  {
+    "topic": "ansible-galaxy-breach",
+    "lang": "de",
+    "slug": "ansible-galaxy-breach-2026",
+    "alternate": "ansible-galaxy-breach-2026",
+    "title": "Ansible Galaxy gehackt: GitHub-OAuth-Risiken und Sicherheitsratgeber",
+    "seoTitle": "Ansible Galaxy gehackt 2026: OAuth & Supply Chain",
+    "description": "Ansible Galaxy kompromittiert: bestätigter Vorfall, GitHub OAuth widerrufen, Collections prüfen und CI/CD absichern. Mit Chronologie und Risiko-Check.",
+    "summary": "Der öffentliche Registry-Vorfall vom Dezember 2026: Was bestätigt ist, was Nutzer jetzt prüfen sollten und weshalb die 1.026 untersuchten Versionen keine vollständige Entwarnung sind.",
+    "category": "Linux-News & Sicherheit",
+    "published": "2026-12-29",
+    "modified": "2026-12-29",
+    "checked": "2026-12-29",
+    "topicLabel": "Ansible Galaxy · GitHub OAuth · Supply Chain",
+    "keywords": [
+      "Ansible Galaxy gehackt",
+      "Ansible Galaxy Sicherheitsvorfall 2026",
+      "GitHub OAuth Token widerrufen",
+      "Ansible Collection Integrität",
+      "Software Supply Chain Security",
+      "Ansible Galaxy offline"
+    ],
+    "heroImage": "/assets/blog/december-security-2026/ansible-galaxy.webp",
+    "heroMobileImage": "/assets/blog/december-security-2026/ansible-galaxy.webp",
+    "heroWidth": 1440,
+    "heroHeight": 810,
+    "heroMobileWidth": 1440,
+    "heroMobileHeight": 810,
+    "socialImage": "/assets/blog/december-security-2026/ansible-galaxy-social.png",
+    "socialAlt": "Ansible Galaxy · Sicherheitsvorfall Dezember 2026 · Symbolfoto.",
+    "imageAlt": "Konzeptionelle Illustration eines Serverraums mit Warnlicht und einer Linux-Automatisierungsumgebung, nicht das tatsächliche Galaxy-System.",
+    "imageCaption": "Ansible Galaxy · Sicherheitsvorfall Dezember 2026 · Symbolfoto. KI-generiertes Titelbild; grafische Erklärung im Artikel.",
+    "fullSizeHero": true,
+    "leadFragment": "content/linux-news/ansible-galaxy-breach.de.lead",
+    "extraCss": "/assets/blog/december-security-2026/incident.css",
+    "extraJs": "/assets/blog/december-security-2026/incident.js",
+    "articleClass": "dec-security",
+    "primarySourceUrl": "https://github.com/ansible-community/status-page/issues/42",
+    "primarySourceLabel": "Offizielle Statusmeldung der Ansible Community",
+    "sourceUrls": [
+      "https://github.com/ansible-community/status-page/issues/42",
+      "https://lava.security/blog/ansible-galaxy-compromise",
+      "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+      "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
+      "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+      "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_verifying.html",
+      "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_listing.html"
+    ],
+    "relatedGuides": [
+      {
+        "href": "/de/blog/anacron-backdoor-cve-2026-159651/",
+        "label": "Anacron-Backdoor: CVE-2026-159651"
+      },
+      {
+        "href": "/de/blog/linux-konfiguration-sichern/",
+        "label": "Linux-Konfiguration sichern"
+      },
+      {
+        "href": "/de/blog/ssh-schluessel-linux-server/",
+        "label": "SSH-Schlüssel und Serveridentität"
+      },
+      {
+        "href": "/de/blog/apt-cve-2026-109518/",
+        "label": "APT-Sicherheitslücke CVE-2026-109518"
+      }
+    ]
+  },
+  {
+    "topic": "ansible-galaxy-breach",
+    "lang": "en",
+    "slug": "ansible-galaxy-breach-2026",
+    "alternate": "ansible-galaxy-breach-2026",
+    "title": "Ansible Galaxy Breach 2026: GitHub OAuth Risks and Supply Chain Security",
+    "seoTitle": "Ansible Galaxy Breach 2026: OAuth & Supply Chain",
+    "description": "Ansible Galaxy breach: confirmed facts, GitHub OAuth revocation, collection integrity and CI/CD security. Timeline and local exposure check.",
+    "summary": "The December 2026 registry breach: what is confirmed, what users should check, and why 1,026 investigated versions are not a complete all-clear.",
+    "category": "Linux News & Security",
+    "published": "2026-12-29",
+    "modified": "2026-12-29",
+    "checked": "2026-12-29",
+    "topicLabel": "Ansible Galaxy · GitHub OAuth · Supply Chain",
+    "keywords": [
+      "Ansible Galaxy breach 2026",
+      "Ansible Galaxy compromise",
+      "revoke GitHub OAuth token",
+      "Ansible collection integrity",
+      "software supply chain security",
+      "Ansible Galaxy down"
+    ],
+    "heroImage": "/assets/blog/december-security-2026/ansible-galaxy.webp",
+    "heroMobileImage": "/assets/blog/december-security-2026/ansible-galaxy.webp",
+    "heroWidth": 1440,
+    "heroHeight": 810,
+    "heroMobileWidth": 1440,
+    "heroMobileHeight": 810,
+    "socialImage": "/assets/blog/december-security-2026/ansible-galaxy-social.png",
+    "socialAlt": "Ansible Galaxy · December 2026 security incident · conceptual illustration.",
+    "imageAlt": "Conceptual illustration of a data center with warning light and a Linux automation environment, not the actual Galaxy systems.",
+    "imageCaption": "Ansible Galaxy · December 2026 security incident · conceptual illustration. AI-generated editorial image; explanatory diagrams in the article.",
+    "fullSizeHero": true,
+    "leadFragment": "content/linux-news/ansible-galaxy-breach.en.lead",
+    "extraCss": "/assets/blog/december-security-2026/incident.css",
+    "extraJs": "/assets/blog/december-security-2026/incident.js",
+    "articleClass": "dec-security",
+    "primarySourceUrl": "https://github.com/ansible-community/status-page/issues/42",
+    "primarySourceLabel": "Official Ansible Community status report",
+    "sourceUrls": [
+      "https://github.com/ansible-community/status-page/issues/42",
+      "https://lava.security/blog/ansible-galaxy-compromise",
+      "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+      "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
+      "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+      "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_verifying.html",
+      "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_listing.html"
+    ],
+    "relatedGuides": [
+      {
+        "href": "/blog/anacron-backdoor-cve-2026-159651/",
+        "label": "Anacron backdoor: CVE-2026-159651"
+      },
+      {
+        "href": "/blog/backup-linux-configuration/",
+        "label": "Back up Linux configuration"
+      },
+      {
+        "href": "/blog/ssh-keys-linux-server/",
+        "label": "SSH keys and server identity"
+      },
+      {
+        "href": "/blog/apt-cve-2026-109518/",
+        "label": "APT vulnerability CVE-2026-109518"
+      }
+    ]
+  },
+  {
+    "topic": "anacron-backdoor",
+    "lang": "de",
+    "slug": "anacron-backdoor-cve-2026-159651",
+    "alternate": "anacron-backdoor-cve-2026-159651",
+    "title": "Anacron-Backdoor CVE-2026-159651: Ist mein Linux betroffen?",
+    "seoTitle": "Anacron-Backdoor CVE-2026-159651: Linux prüfen",
+    "description": "CVE-2026-159651: Anacron-Backdoor in Debian Testing, Ubuntu 26.10 und Kali. Debian 13 Stable einordnen, Paketversion prüfen und sicher aktualisieren.",
+    "summary": "Anacron-Backdoor erklärt: betroffene und korrigierte Distributionspakete, Debian 13 Stable, Versionsprüfung und praxisnahe Sicherheitsmaßnahmen.",
+    "category": "Linux-News & Sicherheit",
+    "published": "2026-12-29",
+    "modified": "2026-12-29",
+    "checked": "2026-12-29",
+    "topicLabel": "Anacron · CVE-2026-159651 · Linux",
+    "keywords": [
+      "CVE-2026-159651",
+      "Anacron Backdoor",
+      "Debian 13 Anacron",
+      "Ubuntu 26.10 Sicherheitsupdate",
+      "Linux Root Sicherheitslücke",
+      "Anacron Version prüfen"
+    ],
+    "heroImage": "/assets/blog/december-security-2026/anacron.webp",
+    "heroMobileImage": "/assets/blog/december-security-2026/anacron.webp",
+    "heroWidth": 1440,
+    "heroHeight": 810,
+    "heroMobileWidth": 1440,
+    "heroMobileHeight": 810,
+    "socialImage": "/assets/blog/december-security-2026/anacron-social.png",
+    "socialAlt": "Anacron-Backdoor · CVE-2026-159651 · Symbolfoto.",
+    "imageAlt": "Konzeptionelle Illustration aus Linux-Terminal, Rechnerhardware und Uhr für geplante Systemwartung, keine Aufnahme eines kompromittierten Computers.",
+    "imageCaption": "Anacron-Backdoor · CVE-2026-159651 · Symbolfoto. KI-generiertes Titelbild; grafische Erklärung im Artikel.",
+    "fullSizeHero": true,
+    "leadFragment": "content/linux-news/anacron-backdoor.de.lead",
+    "extraCss": "/assets/blog/december-security-2026/incident.css",
+    "extraJs": "/assets/blog/december-security-2026/incident.js",
+    "articleClass": "dec-security",
+    "primarySourceUrl": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+    "primarySourceLabel": "Debian Security Tracker: CVE-2026-159651",
+    "sourceUrls": [
+      "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+      "https://ubuntu.com/security/CVE-2026-159651",
+      "https://ubuntu.com/security/notices/USN-9926-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-159651",
+      "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "https://manpages.debian.org/trixie/anacron/anacron.8.en.html"
+    ],
+    "relatedGuides": [
+      {
+        "href": "/de/blog/ansible-galaxy-breach-2026/",
+        "label": "Ansible-Galaxy-Sicherheitsvorfall 2026"
+      },
+      {
+        "href": "/de/blog/linux-konfiguration-sichern/",
+        "label": "Linux-Konfiguration sichern"
+      },
+      {
+        "href": "/de/blog/ssh-schluessel-linux-server/",
+        "label": "SSH-Schlüssel und Serveridentität"
+      },
+      {
+        "href": "/de/blog/apt-cve-2026-109518/",
+        "label": "APT-Sicherheitslücke CVE-2026-109518"
+      }
+    ]
+  },
+  {
+    "topic": "anacron-backdoor",
+    "lang": "en",
+    "slug": "anacron-backdoor-cve-2026-159651",
+    "alternate": "anacron-backdoor-cve-2026-159651",
+    "title": "Anacron Backdoor CVE-2026-159651: Is My Linux System Affected?",
+    "seoTitle": "Anacron Backdoor CVE-2026-159651: Linux Security Check",
+    "description": "CVE-2026-159651 Anacron backdoor: affected Debian Testing, Ubuntu 26.10 and Kali packages, Debian 13 status, version checks and safe updates.",
+    "summary": "Anacron backdoor explained: affected and corrected distribution packages, Debian 13 Stable, version checks and practical incident response.",
+    "category": "Linux News & Security",
+    "published": "2026-12-29",
+    "modified": "2026-12-29",
+    "checked": "2026-12-29",
+    "topicLabel": "Anacron · CVE-2026-159651 · Linux",
+    "keywords": [
+      "CVE-2026-159651",
+      "Anacron backdoor",
+      "Debian 13 Anacron",
+      "Ubuntu 26.10 security update",
+      "Linux privilege escalation",
+      "check Anacron version"
+    ],
+    "heroImage": "/assets/blog/december-security-2026/anacron.webp",
+    "heroMobileImage": "/assets/blog/december-security-2026/anacron.webp",
+    "heroWidth": 1440,
+    "heroHeight": 810,
+    "heroMobileWidth": 1440,
+    "heroMobileHeight": 810,
+    "socialImage": "/assets/blog/december-security-2026/anacron-social.png",
+    "socialAlt": "Anacron backdoor · CVE-2026-159651 · conceptual illustration.",
+    "imageAlt": "Conceptual illustration of a Linux terminal, computer hardware and clock representing scheduled system maintenance, not a compromised computer.",
+    "imageCaption": "Anacron backdoor · CVE-2026-159651 · conceptual illustration. AI-generated editorial image; explanatory diagrams in the article.",
+    "fullSizeHero": true,
+    "leadFragment": "content/linux-news/anacron-backdoor.en.lead",
+    "extraCss": "/assets/blog/december-security-2026/incident.css",
+    "extraJs": "/assets/blog/december-security-2026/incident.js",
+    "articleClass": "dec-security",
+    "primarySourceUrl": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+    "primarySourceLabel": "Debian Security Tracker: CVE-2026-159651",
+    "sourceUrls": [
+      "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+      "https://ubuntu.com/security/CVE-2026-159651",
+      "https://ubuntu.com/security/notices/USN-9926-1",
+      "https://www.cve.org/CVERecord?id=CVE-2026-159651",
+      "https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor",
+      "https://manpages.debian.org/trixie/anacron/anacron.8.en.html"
+    ],
+    "relatedGuides": [
+      {
+        "href": "/blog/ansible-galaxy-breach-2026/",
+        "label": "Ansible Galaxy breach 2026"
+      },
+      {
+        "href": "/blog/backup-linux-configuration/",
+        "label": "Back up Linux configuration"
+      },
+      {
+        "href": "/blog/ssh-keys-linux-server/",
+        "label": "SSH keys and server identity"
+      },
+      {
+        "href": "/blog/apt-cve-2026-109518/",
+        "label": "APT vulnerability CVE-2026-109518"
+      }
+    ]
   }
 ]

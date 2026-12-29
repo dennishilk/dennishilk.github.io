@@ -1,0 +1,60 @@
+/* Scoped, accessible companion graphics for the two December security guides. */
+.dec-security .news-hero img { aspect-ratio:16/9; object-fit:cover; }
+.dec-security .news-status { max-width:1048px; margin:0 0 24px; }
+.dec-security .news-status p { margin:0; line-height:1.6; }
+.dec-security .news-status p + p { margin-top:10px; }
+.dec-security .news-status time { font:600 13px ui-monospace,monospace; color:var(--accent); }
+.dec-security .incident-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:26px 0 8px; }
+.dec-security .incident-stats > div { background:#142230; border:1px solid #33495b; border-radius:10px; padding:16px; display:flex; flex-direction:column; gap:5px; }
+.dec-security .incident-stats strong { color:#b9e8ff; font:700 clamp(19px,2.4vw,25px)/1.2 ui-monospace,monospace; overflow-wrap:anywhere; }
+.dec-security .incident-stats span { color:#d5e0e9; font-size:14px; line-height:1.5; }
+.dec-security .incident-caption,.dec-security figcaption { font-size:14px; line-height:1.6; color:var(--muted); margin:8px 0 20px; }
+.dec-security .incident-timeline { margin:30px 0; padding:0; list-style:none; }
+.dec-security .incident-timeline li { position:relative; margin:0 0 0 7px; padding:0 0 24px 23px; border-left:2px solid #3c6179; display:grid; grid-template-columns:minmax(105px,145px) 1fr; gap:12px; }
+.dec-security .incident-timeline li::before { content:""; position:absolute; width:12px; height:12px; border:2px solid #a6d9f5; background:#142230; border-radius:50%; left:-8px; top:5px; }
+.dec-security .incident-timeline li:last-child { padding-bottom:0; border-color:transparent; }
+.dec-security .incident-timeline time { color:#b9e8ff; font:600 13px/1.5 ui-monospace,monospace; padding-top:4px; }
+.dec-security .incident-timeline p { margin:4px 0 0; color:var(--muted); font-size:15px; line-height:1.65; }
+.dec-security .incident-diagram,.dec-security .incident-chart { background:#111c28; border:1px solid #33495b; border-radius:12px; padding:20px; margin:28px 0; min-width:0; }
+.dec-security .incident-node { max-width:480px; border:1px solid #476d85; border-radius:8px; background:#172a38; padding:14px 18px; text-align:center; margin:0 auto; display:grid; gap:5px; }
+.dec-security .incident-node.danger { background:#32251e; border-color:#aa714d; }
+.dec-security .incident-node.danger strong { color:#ffd0a5; }
+.dec-security .incident-node span,.dec-security .incident-branches span { display:block; font-size:14px; color:#d2dfe8; line-height:1.55; }
+.dec-security .incident-arrow { padding:8px; color:#9fd7f5; text-align:center; font-size:23px; line-height:1.2; }
+.dec-security .incident-arrow span { display:block; font-size:12px; color:var(--muted); margin-top:3px; }
+.dec-security .incident-branches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.dec-security .incident-branches > div { background:#172a38; border:1px solid #476d85; text-align:center; border-radius:8px; padding:11px 8px; font-size:15px; line-height:1.5; overflow-wrap:anywhere; }
+.dec-security .incident-branches.oauth > div:last-child { border-color:#508e75; background:#1b352d; }
+.dec-security .incident-diagram figcaption,.dec-security .incident-chart figcaption { margin:14px 0 0; }
+.dec-security .incident-bar { display:flex; min-height:47px; border-radius:8px; overflow:hidden; }
+.dec-security .incident-bar > span { display:grid; place-items:center; font-weight:750; color:#06131d; }
+.dec-security .tag-segment { flex:374; background:#69c2ed; }
+.dec-security .diff-segment { flex:652; background:#9fdbc5; }
+.dec-security .incident-legend { display:flex; flex-wrap:wrap; gap:10px 20px; margin-top:12px; font-size:13px; line-height:1.5; }
+.dec-security .incident-legend span:before { content:""; display:inline-block; width:10px; height:10px; background:#69c2ed; margin-right:6px; border-radius:2px; }
+.dec-security .incident-legend span:nth-child(2):before { background:#9fdbc5; }
+.dec-security .incident-steps li { padding:5px 0; }
+.dec-security .incident-check { border:1px solid #466a82; border-radius:12px; padding:20px; margin:26px 0; background:#111c28; }
+.dec-security .incident-check fieldset { margin:0; padding:0; border:0; min-width:0; }
+.dec-security .incident-check legend { font-weight:650; color:#e4edf5; padding:0; margin-bottom:11px; }
+.dec-security .incident-check label { display:flex; gap:10px; align-items:flex-start; margin:7px 0; border:1px solid #3b5064; padding:12px; border-radius:8px; cursor:pointer; font-size:15px; line-height:1.55; background:#192734; }
+.dec-security .incident-check label:hover { border-color:#9fd7f5; }
+.dec-security .incident-check input { flex:none; margin:3px 0 0; width:17px; height:17px; accent-color:#79d3f7; }
+.dec-security .incident-check :focus-visible { outline:3px solid #9fd7f5; outline-offset:3px; }
+.dec-security .incident-check [data-choice-status] { margin:16px 0 12px; font-size:14px; color:#c0e8ff; }
+.dec-security .incident-check [data-advice] { border-left:3px solid #76c3e6; border-radius:4px; background:#1b3040; margin:9px 0; padding:12px 14px; font-size:15px; line-height:1.55; }
+.dec-security .incident-check button { color:#dceffc; background:#263c4b; border:1px solid #5686a3; border-radius:7px; padding:9px 13px; font:inherit; font-size:14px; cursor:pointer; margin-top:11px; }
+.dec-security .incident-check [hidden] { display:none !important; }
+.dec-security #faq details { margin:10px 0; border:1px solid #33495b; border-radius:8px; padding:12px 14px; background:var(--surface); }
+.dec-security #faq details summary { cursor:pointer; color:#dceffc; font-size:16px; font-weight:650; line-height:1.5; }
+.dec-security #faq details p { margin:12px 0 0; font-size:16px; }
+@media (max-width:1000px) { .dec-security .news-status { max-width:730px; margin-left:auto; margin-right:auto; } }
+@media (max-width:650px) {
+  .dec-security .news-hero img { aspect-ratio:16/9; }
+  .dec-security .incident-stats { grid-template-columns:1fr; gap:8px; }
+  .dec-security .incident-stats > div { padding:12px 15px; }
+  .dec-security .incident-timeline li { grid-template-columns:1fr; gap:2px; padding-left:19px; }
+  .dec-security .incident-diagram,.dec-security .incident-chart,.dec-security .incident-check { padding:13px; }
+  .dec-security .incident-branches { grid-template-columns:1fr; }
+  .dec-security .incident-node { padding:10px; }
+}
