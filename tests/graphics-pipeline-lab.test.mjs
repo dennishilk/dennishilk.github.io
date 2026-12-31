@@ -46,5 +46,5 @@ test('both language pages expose crawlable content, correct links, unique IDs, m
  }
 });
 test('museum catalog has exactly one graphics card and correct native routes',()=>{
- const html=read('museum/index.html');const card=html.match(/<a class="catalog-card museum-card-graphics-pipeline"[^]*?<\/a>/)[0];assert.ok(card.includes('data-category="hardware"'));assert.ok(card.includes('data-native-de="/de/museum/graphics-pipeline-lab/"'));assert.ok(card.includes('>15</span>'));assert.equal((html.match(/class="catalog-card museum-card-/g)||[]).length,27);
+ const html=read('museum/index.html');const card=html.match(/<a class="catalog-card museum-card-graphics-pipeline"[^]*?<\/a>/)[0];assert.ok(card.includes('data-category="hardware"'));assert.ok(card.includes('data-native-de="/de/museum/graphics-pipeline-lab/"'));assert.ok(card.includes('>15</span>'));assert.equal((html.match(/class="catalog-card museum-card-/g)||[]).length,28);
 });

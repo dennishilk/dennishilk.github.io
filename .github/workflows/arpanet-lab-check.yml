@@ -1,0 +1,26 @@
+name: ARPANET lab checks
+on:
+  push:
+    paths:
+      - 'assets/arpanet-lab/**'
+      - 'museum/arpanet/**'
+      - 'de/museum/arpanet/**'
+      - 'blog/arpanet-tcp-ip-1983/**'
+      - 'de/blog/arpanet-tcp-ip-1983/**'
+      - 'museum/index.html'
+      - 'tests/arpanet-lab.test.mjs'
+      - 'scripts/test-arpanet-lab-browser.mjs'
+      - '.github/workflows/arpanet-lab-check.yml'
+  workflow_dispatch:
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/arpanet-lab.test.mjs tests/museum-catalog.test.mjs tests/museum-seo.test.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-arpanet-lab-browser.mjs
